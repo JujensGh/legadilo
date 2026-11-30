@@ -10,6 +10,8 @@ Summary of main functional changes.
 
 ## Unreleased
 
+## 26.11.3
+
 - Improve detection of canonical URL.
 
 ## 26.11.2
