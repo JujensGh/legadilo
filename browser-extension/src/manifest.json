@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "26.4.1",
+  "version": "26.11.1",
   "default_locale": "en",
 
   "description": "__MSG_extensionDescription__",
@@ -28,13 +28,7 @@
     "open_in_tab": false
   },
 
-  "permissions": [
-    "activeTab",
-    "tabs",
-    "contextMenus",
-    "scripting",
-    "storage"
-  ],
+  "permissions": ["activeTab", "tabs", "contextMenus", "scripting", "storage"],
 
   "browser_specific_settings": {
     "gecko": {
