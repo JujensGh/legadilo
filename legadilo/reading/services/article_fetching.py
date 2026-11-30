@@ -499,9 +499,12 @@ def _get_url(fetched_url: str, soup) -> str:
     url = fetched_url
     if (canonical_url := soup.find("link", {"rel": "canonical"})) and canonical_url.get("href"):
         url = canonical_url.get("href")
+    elif (og_url := soup.find("meta", {"property": "og:url"})) and og_url.get("content"):
+        url = og_url.get("content")
 
-    if is_url_valid(url):
-        return normalize_url(fetched_url, url)
+    normalized_url = normalize_url(fetched_url, url)
+    if is_url_valid(normalized_url):
+        return normalized_url
 
     return fetched_url
 
