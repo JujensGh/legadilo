@@ -169,6 +169,14 @@ describe("getCanonicalUrl", () => {
     });
     expect(getCanonicalUrl(tab, data)).toBe("https://example.com/article/123");
   });
+
+  it("falls back to og:url when no canonical can be found", () => {
+    const data = /** @type {any} */ ({
+      pageContent: `<html><head><meta property="og:url" content="/article/123" /></head></html>`,
+      contentType: "text/html",
+    });
+    expect(getCanonicalUrl(tab, data)).toBe("https://example.com/article/123");
+  });
 });
 
 describe("getFeedHref", () => {

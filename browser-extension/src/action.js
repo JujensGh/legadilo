@@ -117,11 +117,18 @@ const getCanonicalUrl = (tab, data) => {
   );
 
   const canonicalLink = htmlDoc.querySelector("link[rel='canonical']");
-  if (!canonicalLink) {
-    return null;
+  const canonicalUrl = canonicalLink?.getAttribute("href");
+  if (canonicalUrl) {
+    return buildFullUrl(tab, canonicalUrl);
   }
 
-  return buildFullUrl(tab, canonicalLink.getAttribute("href") ?? "");
+  const ogUrl = htmlDoc.querySelector("meta[property='og:url']");
+  const ogUrlContent = ogUrl?.getAttribute("content");
+  if (ogUrlContent) {
+    return buildFullUrl(tab, ogUrlContent);
+  }
+
+  return null;
 };
 
 /**

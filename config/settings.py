@@ -640,15 +640,9 @@ if not DEBUG and SENTRY_DSN:
 
         sentry_sdk.init(
             dsn=SENTRY_DSN,
-            # Set traces_sample_rate to 1.0 to capture 100%
-            # of transactions for performance monitoring.
-            traces_sample_rate=0.1,
-            # Set profiles_sample_rate to 1.0 to profile 100%
-            # of sampled transactions.
-            # We recommend adjusting this value in production.
-            profiles_sample_rate=0.1,
+            traces_sample_rate=0,
             before_send=before_send_to_sentry,
-            send_default_pii=True,
+            data_collection=None,
         )
     except ImportError:
         print("Failed to import sentry_sdk")  # ruff:ignore[print]
