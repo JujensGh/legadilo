@@ -10,6 +10,8 @@ Summary of main functional changes.
 
 ## Unreleased
 
+## 26.12.1
+
 - Correct animation when deleting an article or changing the "For later" status.
 - Prevent relative links to be broken when saving articles with the extension when the page has no explicit base.
 
