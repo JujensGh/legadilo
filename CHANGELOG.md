@@ -11,10 +11,11 @@ Summary of main functional changes.
 ## Unreleased
 
 - Correct animation when deleting an article or changing the "For later" status.
+- Prevent relative links to be broken when saving articles with the extension when the page has no explicit base.
 
 ## 26.11.3
 
-- Improve detection of canonical URL.
+- Improve detection of canonical URL (both for articles added on the site and with the extension).
 
 ## 26.11.2
 
