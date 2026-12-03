@@ -10,6 +10,8 @@ Summary of main functional changes.
 
 ## Unreleased
 
+- Correct animation when deleting an article or changing the "For later" status.
+
 ## 26.11.3
 
 - Improve detection of canonical URL.
