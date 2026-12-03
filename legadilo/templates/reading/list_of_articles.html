@@ -137,7 +137,7 @@
                 </div>
                 {% partialdef articles-page inline %}
                     {% for article in articles_page %}
-                        <div id="{{ article|article_card_id }}" class="article-card-container">
+                        <div id="{{ article|article_card_id }}" class="article-card-container mb-2">
                             {% include 'reading/partials/article_card.html' %}
                         </div>
                         {% if forloop.last and js_cfg.is_reading_on_scroll_enabled %}

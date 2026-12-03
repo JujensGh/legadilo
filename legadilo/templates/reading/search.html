@@ -96,7 +96,7 @@
         {% endif %}
     </h2>
     {% for article in articles %}
-        <div id="{{ article|article_card_id }}" class="article-card-container">
+        <div id="{{ article|article_card_id }}" class="article-card-container mb-2">
             {% include 'reading/partials/article_card.html' %}
         </div>
     {% empty %}

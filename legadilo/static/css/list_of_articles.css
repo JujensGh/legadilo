@@ -14,6 +14,17 @@
   font-size: min(calc(1.325em + 0.9vw), 2em);
 }
 
+.article-card-container {
+  transition:
+    height 1s ease-out,
+    opacity 1s ease-out;
+}
+
+.article-card-container.htmx-swapping {
+  height: 0 !important;
+  opacity: 0;
+}
+
 @media (width < 992px) {
   .list-of-articles-container {
     font-size: var(--legadilo-article-details-font-size-tablet);

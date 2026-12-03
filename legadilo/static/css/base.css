@@ -81,14 +81,6 @@ html {
   height: 100vh;
 }
 
-.article-card-container.htmx-swapping {
-  opacity: 0;
-  max-height: 0;
-  transition:
-    opacity 1s ease-out,
-    max-height 1s ease-out;
-}
-
 .htmx-swapping:not(.article-card-container) {
   opacity: 0;
   transition: opacity 300ms ease-out;

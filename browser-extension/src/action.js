@@ -615,6 +615,14 @@ const getPageContent = async (tab) => {
         content,
         /** @type {DOMParserSupportedType} */ (contentType),
       );
+
+      const hasBaseUrl = htmlDoc.head.querySelector("base") !== null;
+      if (!hasBaseUrl) {
+        const base = htmlDoc.createElement("base");
+        base.href = getPageUrlFromTab(tab);
+        htmlDoc.head.appendChild(base);
+      }
+
       readabilityArticle = new Readability(htmlDoc, {}).parse();
     }
 

@@ -7,7 +7,7 @@
  * allow HTMX to mark the article as opened.
  */
 (function () {
-  "use strict";
+  ("use strict");
 
   let jsCfg = {};
   let readOnScrollSequence = Promise.resolve();
@@ -213,5 +213,17 @@
     setupReadOnScroll();
     setupAutoRefresh();
     setupMobileScroll();
+  });
+
+  // Set actual element height before removal to animate it correctly when shrinking to 0.
+  document.addEventListener("htmx:before:swap", (event) => {
+    const swappedElement = document.querySelector(event.detail.ctx.target);
+    if (!swappedElement.classList.contains("article-card-container")) {
+      return;
+    }
+
+    swappedElement.style.height = `${swappedElement.offsetHeight}px`;
+    // Side effect to force the browser to apply the explicit height before the transition starts.
+    void swappedElement.offsetHeight;
   });
 })();
