@@ -16,7 +16,6 @@ from httpx2 import HTTPError, HTTPStatusError
 from legadilo import constants
 from legadilo.core.utils.exceptions import extract_debug_information, format_exception
 from legadilo.core.utils.http_utils import get_rss_sync_client
-from legadilo.core.utils.loggers import unlink_logger_from_sentry
 from legadilo.core.utils.time_utils import utcnow
 from legadilo.feeds import constants as feed_constants
 from legadilo.feeds.models import Feed, FeedUpdate
@@ -25,9 +24,6 @@ from legadilo.feeds.services.feed_parsing import get_feed_data
 from legadilo.users.models import User
 
 logger = logging.getLogger(__name__)
-
-# Don't send feed updates error to Sentry: there are lots of those they can't be solved.
-unlink_logger_from_sentry(logger)
 
 
 class Command(BaseCommand):

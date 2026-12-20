@@ -617,37 +617,6 @@ if DEBUG:
             pass
 
 
-# Sentry
-# ------------------------------------------------------------------------------
-SENTRY_DSN = env.str(
-    "SENTRY_DSN",
-    default="",
-)
-if not DEBUG and SENTRY_DSN:
-    try:  # ruff:ignore[too-many-statements-in-try-clause]
-        import sentry_sdk
-
-        def before_send_to_sentry(event, hint):
-            if event.get("logger") == "django.channels.server":
-                return None
-
-            # Don't send any private information. The id is more than enough.
-            if user := event.get("user"):
-                user.pop("email", None)
-                user["username"] = f"user:{user['id']}"
-
-            return event
-
-        sentry_sdk.init(
-            dsn=SENTRY_DSN,
-            traces_sample_rate=0,
-            before_send=before_send_to_sentry,
-            data_collection=None,
-        )
-    except ImportError:
-        print("Failed to import sentry_sdk")  # ruff:ignore[print]
-
-
 # django-ninja
 # ------------------------------------------------------------------------------
 # See https://django-ninja.dev/reference/settings/
