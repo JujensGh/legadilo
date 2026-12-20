@@ -412,7 +412,7 @@ Other changes:
 
 - Remove async functions to simplify the code.
     - We now run with `gunicorn` instead of `daphne` in production. We use 4 `gunicorn` workers.
-- Switch to Python 3.13
+- Switch to Python 3.14
 - Correct title for feeds without sections in feeds admin.
 
 ## 25.03.2

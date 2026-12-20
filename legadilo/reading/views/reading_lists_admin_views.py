@@ -124,7 +124,7 @@ class ReadingListForm(forms.ModelForm):
         }
 
     @transaction.atomic()
-    def save(self, commit: bool = True):  # ruff:ignore[boolean-type-hint-positional-argument, boolean-default-value-positional-argument]
+    def save(self, commit: bool = True):  # ruff:ignore[boolean-annotated-positional-parameter, boolean-positional-parameter-default]
         if self.instance.id is None:
             return self._create()
 

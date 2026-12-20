@@ -128,7 +128,7 @@ def subscribe_to_feed_view(request: AuthenticatedApiRequest, payload: FeedSubscr
         )
     except FeedFileTooBigError:
         return Status(HTTPStatus.NOT_ACCEPTABLE, {"detail": "The feed is too big."})
-    except Exception:  # ruff:ignore[blind-except]
+    except Exception:  # ruff:ignore[catch-exception-or-base-exception]
         # That's the catch of weird validation, parsing and network errors.
         return Status(
             HTTPStatus.NOT_ACCEPTABLE,

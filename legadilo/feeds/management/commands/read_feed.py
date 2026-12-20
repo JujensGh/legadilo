@@ -40,7 +40,7 @@ class Command(BaseCommand):
             f"from {feed_data.site_url} has {len(feed_data.articles)} articles"
         )
         if options["print"]:
-            pprint(feed_data)  # ruff:ignore[p-print]
+            pprint(feed_data)  # ruff:ignore[pprint]
 
     def _read_feed(self, feed_file):
         file_path = Path(feed_file)

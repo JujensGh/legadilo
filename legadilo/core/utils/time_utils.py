@@ -18,7 +18,7 @@ def utcnow() -> datetime:
     return datetime.now(UTC)
 
 
-def utcdt(  # ruff:ignore[too-many-arguments, too-many-positional-arguments]
+def utcdt(  # ruff:ignore[too-many-parameters, too-many-positional-parameters]
     year: int,
     month: int,
     day: int,

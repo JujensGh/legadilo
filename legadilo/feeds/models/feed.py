@@ -181,7 +181,7 @@ class FeedManager(models.Manager["Feed"]):
         return cast(ArticleQuerySet, feed.articles.all()).for_feed()
 
     @transaction.atomic()
-    def create_from_metadata(  # ruff:ignore[too-many-arguments]
+    def create_from_metadata(  # ruff:ignore[too-many-parameters]
         self,
         feed_data: FeedData,
         user: User,

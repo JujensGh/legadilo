@@ -47,7 +47,7 @@ class FeedCategoryForm(forms.ModelForm):
         self._user = user
 
     @transaction.atomic()
-    def save(self, commit=True):  # ruff:ignore[boolean-default-value-positional-argument]
+    def save(self, commit=True):  # ruff:ignore[boolean-positional-parameter-default]
         self.instance.user = self._user
         return super().save(commit=commit)
 
