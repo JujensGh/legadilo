@@ -10,7 +10,10 @@ Summary of main functional changes.
 
 ## Unreleased
 
-- Remove Sentry
+## 26.12.2
+
+- Update deps.
+- Remove Sentry.
 
 ## 26.12.1
 
