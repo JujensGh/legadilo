@@ -255,8 +255,12 @@ def delete_feed_view(request: AuthenticatedApiRequest, feed_id: int):
 )
 # Let's get all categories.
 @paginate(page_size=settings.NINJA_PAGINATION_MAX_LIMIT * 4)
-def list_categories_view(request: AuthenticatedApiRequest):
-    return FeedCategory.objects.get_queryset().for_user(request.auth)
+def list_categories_view(request: AuthenticatedApiRequest, q: str = ""):
+    """Filter categories by a case-insensitive substring of their title."""
+    categories = FeedCategory.objects.get_queryset().for_user(request.auth)
+    if term := q.strip():
+        categories = categories.filter(title__icontains=term)
+    return categories
 
 
 class FeedCategoryPayload(Schema):

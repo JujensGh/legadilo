@@ -59,6 +59,22 @@ class TestListCategoriesView:
         assert response.status_code == HTTPStatus.OK
         assert response.json() == {"count": 0, "items": []}
 
+    def test_search_titles(self, user, other_user, logged_in_sync_client):
+        category = FeedCategoryFactory(user=user, title="Daily science")
+        FeedCategoryFactory(user=other_user, title="Other science")
+
+        response = logged_in_sync_client.get(self.url, {"q": " SCI "})
+
+        assert response.status_code == HTTPStatus.OK
+        assert response.json()["count"] == 1
+        assert response.json()["items"][0]["id"] == category.id
+
+    def test_blank_search(self, logged_in_sync_client):
+        response = logged_in_sync_client.get(self.url, {"q": "   "})
+
+        assert response.status_code == HTTPStatus.OK
+        assert response.json()["count"] == 1
+
     def test_list(self, logged_in_sync_client, django_assert_num_queries):
         with django_assert_num_queries(7):
             response = logged_in_sync_client.get(self.url)
