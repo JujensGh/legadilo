@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 
 from django.conf import settings
 from django.db import connection, transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from ninja import Field, ModelSchema, Query, Router, Schema, Status
@@ -304,8 +305,12 @@ class OutTagWithHierarchySchema(OutTagSchema):
     response={HTTPStatus.OK: list[OutTagWithHierarchySchema]},
 )
 @paginate
-def list_tags_view(request: AuthenticatedApiRequest):
-    return Tag.objects.get_queryset().for_user(request.auth).for_api()
+def list_tags_view(request: AuthenticatedApiRequest, q: str = ""):
+    """Search tag titles and direct subtag titles, ignoring case."""
+    tags = Tag.objects.get_queryset().for_user(request.auth).for_api()
+    if term := q.strip():
+        tags = tags.filter(Q(title__icontains=term) | Q(sub_tags__title__icontains=term)).distinct()
+    return tags
 
 
 @reading_api_router.get(

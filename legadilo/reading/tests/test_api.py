@@ -680,6 +680,23 @@ class TestListTagsView:
 
         assert response.status_code == HTTPStatus.UNAUTHORIZED
 
+    def test_search_titles_and_subtags(self, user, other_user, logged_in_sync_client):
+        parent = TagFactory(user=user, title="Parent")
+        sibling = TagFactory(user=user, title="Some topic")
+        parent.sub_tags.add(self.tag, sibling)
+        TagFactory(user=user, title="Unrelated")
+        TagFactory(user=other_user, title="Some private tag")
+
+        response = logged_in_sync_client.get(self.url, {"q": " SOM "})
+
+        assert response.status_code == HTTPStatus.OK
+        assert response.json()["count"] == 3
+        assert {item["title"] for item in response.json()["items"]} == {
+            self.tag.title,
+            sibling.title,
+            parent.title,
+        }
+
     def test_list(
         self, user, other_user, logged_in_sync_client, django_assert_num_queries, snapshot
     ):
